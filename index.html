@@ -1,41 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BriefReady</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>BriefReady</h1>
-    <p>Turn your idea into a clear project brief.</p>
-  </header>
+<nav class="wrap">
+  <a class="logo" href="#"><i>🗎</i>Brief<span>Ready</span></a>
+  <div>
+    <a href="#how" data-hi="कैसे काम करता है">How it works</a>
+    <a href="#privacy" data-hi="गोपनीयता">Privacy</a>
+    <span class="lang">🌐 <button id="en" class="on">EN</button><button id="hi">हिंदी</button></span>
+  </div>
+</nav>
 
-  <main>
-    <form id="briefForm">
-      <label for="project">Project name</label>
-      <input id="project" required>
+<header><div class="wrap hero">
+  <div>
+    <p class="tag">✧ <span data-hi="फ्रीलांसर का ब्रीफ टूल">THE FREELANCER’S BRIEF TOOL</span></p>
+    <h1><span data-hi="अस्पष्ट अनुरोध।">Vague requests.</span><br><em data-hi="साफ़ ब्रीफ।">Clear briefs.</em></h1>
+    <p data-hi="क्लाइंट के उलझे संदेशों को काम के प्रोजेक्ट ब्रीफ में बदलें। अंग्रेज़ी, हिंदी या दोनों में।">Turn messy client messages into project briefs you can actually work with. In English, Hindi, or a bit of both.</p>
+    <a class="btn lime" href="#work" data-hi="ब्रीफ शुरू करें →">Start a brief →</a>
+    <small>🔒 <span data-hi="साइन-अप ज़रूरी नहीं">No sign-up needed</span></small>
+  </div>
+  <div class="art">
+    <div class="note said"><small>💬 CLIENT SAID <b>01</b></small><p>“I need a <mark>modern</mark> shop website. Can we get it done <mark>ASAP</mark>?”</p></div>
+    <div class="note ready"><small>🗎 BRIEF READY <b>02</b></small><p>✅ Shop website<br>✅ Vague words flagged<br>❔ Deadline to confirm</p></div>
+    <span class="less">✧ LESS GUESSWORK</span>
+    <span class="star">✦</span>
+  </div>
+</div></header>
 
-      <label for="goal">Goal</label>
-      <textarea id="goal" rows="3" required></textarea>
+<section id="work" class="alt"><div class="wrap">
+  <p class="eyebrow">THE WORKSPACE</p>
+  <h2 data-hi="इसे समझते हैं।">Let’s break it down.</h2>
+  <p data-hi="क्लाइंट का संदेश यहाँ पेस्ट करें।">Paste what your client sent. We’ll sort what’s clear, what’s vague, and what’s missing.</p>
+  <div class="grid work">
+    <div class="card">
+      <div class="row"><h3 data-hi="क्लाइंट का अनुरोध">Client request</h3><button class="btn small" id="example">✧ Try an example</button></div>
+      <textarea id="request" maxlength="6000" rows="5" placeholder="E.g. I need a modern e-commerce site for my clothing brand. It should be simple and ready ASAP..."></textarea>
+      <div class="row"><small>🔒 Emails &amp; phone numbers are masked</small><small id="count">0 / 6000</small></div>
+      <button class="btn dark" id="analyze">✧ Analyze request →</button>
+      <p id="status" role="status"></p>
+    </div>
+    <div class="card lilac">
+      <h3>The breakdown</h3><p>Here’s what you’ll get after analysis.</p>
+      <div class="stat">✅ <span><b>Confirmed</b><br>What the client actually said</span><strong id="n0">—</strong></div>
+      <div class="stat">⚠️ <span><b>Unclear</b><br>Details that need a follow-up</span><strong id="n1">—</strong></div>
+      <div class="stat">➖ <span><b>Missing</b><br>What wasn’t mentioned at all</span><strong id="n2">—</strong></div>
+    </div>
+  </div>
+</div></section>
 
-      <label for="audience">Target audience</label>
-      <input id="audience" required>
+<section id="results" class="alt" hidden><div class="wrap">
+  <h2>Read between the lines.</h2>
+  <p>Every finding points back to the client’s words. Review the interpretation before sharing.</p>
+  <div class="card"><h3>Original request</h3><div id="original"></div><small><mark>Vague wording</mark></small></div>
+  <div class="grid three" id="columns"></div>
+  <div class="grid two">
+    <div class="card"><div class="row"><h3>Questions to send</h3><button class="btn small" id="copyQ">Copy questions</button></div><p>Most important first. Send them in your own chat or email.</p><ol id="questions"></ol></div>
+    <div class="card"><h3>Client’s reply</h3><p>Paste their response to turn open questions into confirmed details.</p><textarea id="reply" rows="4" placeholder="Paste their reply here..."></textarea><button class="btn dark" id="addReply">→ Add reply</button></div>
+  </div>
+  <p class="eyebrow">THE TAKEAWAY</p>
+  <div class="row"><h2>Your project brief.</h2><div><button class="btn small" id="copyB">Copy brief</button> <button class="btn lime" id="download">Download .txt</button></div></div>
+  <div class="grid two">
+    <div class="card"><h3>Project details</h3><div class="grid fields" id="fields"></div></div>
+    <div class="card lilac"><h3>Before you start</h3><p>Edit the checklist to fit this project.</p><div id="checks"></div></div>
+  </div>
+</div></section>
 
-      <label for="deadline">Deadline</label>
-      <input id="deadline" type="date">
-
-      <button type="submit">Create brief</button>
-    </form>
-
-    <section id="result" hidden>
-      <h2>Your brief</h2>
-      <pre id="output"></pre>
-      <button id="copyBtn" type="button">Copy</button>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+<section id="how"><div class="wrap"><h2>How it works</h2><p>Paste the request, review what is clear, unclear or missing, send the questions, then download your brief.</p></div></section>
+<section id="privacy"><div class="wrap"><h2>Privacy</h2><p>Emails and phone numbers are masked before analysis. This site does not save your text. If AI is switched on, the masked text is sent to the AI provider.</p></div></section>
+<script src="script.js"></script>
 </body>
 </html>

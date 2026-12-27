@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BriefReady</h1>
+    <p>Turn your idea into a clear project brief.</p>
+  </header>
+
+  <main>
+    <form id="briefForm">
+      <label for="project">Project name</label>
+      <input id="project" required>
+
+      <label for="goal">Goal</label>
+      <textarea id="goal" rows="3" required></textarea>
+
+      <label for="audience">Target audience</label>
+      <input id="audience" required>
+
+      <label for="deadline">Deadline</label>
+      <input id="deadline" type="date">
+
+      <button type="submit">Create brief</button>
+    </form>
+
+    <section id="result" hidden>
+      <h2>Your brief</h2>
+      <pre id="output"></pre>
+      <button id="copyBtn" type="button">Copy</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
